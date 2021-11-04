@@ -39,13 +39,13 @@ FROM crossbario/crossbar
 # # test if everything installed properly
 # RUN crossbar version
 
-# # add our user and group
-# RUN addgroup -S -g 242 crossbar \
-#     && adduser -S -u 242 -D -h /node -G crossbar -g "Crossbar.io Service" crossbar
+# add our user and group
+#RUN addgroup -S -g 242 crossbar \
+#    && adduser -S -u 242 -D -h /node -G crossbar -g "Crossbar.io Service" crossbar
 
 # initialize a Crossbar.io node
 COPY ./node/ /node/
-RUN chown -R crossbar:crossbar /node
+#RUN chown -R crossbar:crossbar /node
 
 # # set the Crossbar.io node directory as working directory
 # WORKDIR /node
