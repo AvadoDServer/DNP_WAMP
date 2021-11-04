@@ -43,9 +43,9 @@ FROM crossbario/crossbar
 # RUN addgroup -S -g 242 crossbar \
 #     && adduser -S -u 242 -D -h /node -G crossbar -g "Crossbar.io Service" crossbar
 
-# # initialize a Crossbar.io node
-# COPY ./node/ /node/
-# RUN chown -R crossbar:crossbar /node
+# initialize a Crossbar.io node
+COPY ./node/ /node/
+RUN chown -R crossbar:crossbar /node
 
 # # set the Crossbar.io node directory as working directory
 # WORKDIR /node
