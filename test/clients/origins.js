@@ -6,40 +6,90 @@ const WebSocket = require("ws");
 const url = `ws://${process.argv[2]}:8080/ws`;
 
 const allowed = [
-  undefined, // programs: DAPPMANAGER, monitors, Python and Node services
-  // the Admin
+  undefined, // programs: DAPPMANAGER, monitors, Python and Node services, and the Admin's /ws since Admin 10.0.83
+  // the Admin, under every name the box's DNS gives it
   "http://my.ava.do",
-  "https://admin.my.ava.do", // through the Admin's own /ws
   "http://admin.my.ava.do",
-  "http://my.avado",
   "http://my.dappnode",
   "http://admin.dappnode",
-  "http://my.avadopackage.com",
+  "http://my.avado",
   "http://my.admin.dnp.dappnode.eth",
   "http://172.33.1.9",
-  // package pages, under every name the box's DNS gives them
-  "http://teku.my.ava.do",
-  "https://teku.my.ava.do",
-  "http://eth2validator.my.ava.do:81",
-  "https://qtum.my.ava.do:8443",
-  "http://remoteconnect.my.ava.do",
-  "http://avado-dnp-nethermind.my.ava.do:8545",
-  "http://teku.avadopackage.com",
-  "http://eth2validator.avadopackage.com:81",
-  "http://teku.avado.dappnode",
-  "http://remoteconnect.avado",
-  "http://teku.avado.avado",
-  "http://my.teku.avado.dnp.dappnode.eth",
-  "http://my.ssv.avado.dappnode.eth",
-  "http://my.ethchain-geth.public.dappnode.eth:8545",
-  "http://172.33.0.15",
-  "http://172.33.0.15:8080",
-  "http://172.33.1.20",
+  // over https through the Admin's /ws, which passed the Origin on up to Admin 10.0.82
+  "https://my.ava.do",
+  "https://admin.my.ava.do",
+  "https://my.dappnode",
+  "https://admin.dappnode",
+  "https://my.avado",
+  "https://my.admin.dnp.dappnode.eth",
+  "https://172.33.1.9",
   // the setup page for a new AVADO
-  "http://go.ava.do"
+  "http://go.ava.do",
+  // the package pages that open a session
+  "http://teku.my.ava.do",
+  "http://teku-gnosis.my.ava.do",
+  "http://teku-holesky.my.ava.do",
+  "http://teku-prater.my.ava.do",
+  "http://nimbus.my.ava.do",
+  "http://nimbus-holesky.my.ava.do",
+  "http://nimbus-prater.my.ava.do",
+  "http://prysm-beacon-chain-mainnet.my.ava.do",
+  "http://prysm-beacon-chain-prater.my.ava.do",
+  "http://lighthouse.my.ava.do",
+  "http://lighthouse-gnosis.my.ava.do",
+  "http://lighthouse-holesky.my.ava.do",
+  "http://lighthouse-prater.my.ava.do",
+  "http://rocketpool.my.ava.do",
+  "http://qtum.my.ava.do",
+  "http://ethdo.my.ava.do",
+  "http://eth2keygen.my.ava.do",
+  "http://my.eth2keygen.avado.dnp.dappnode.eth",
+  "http://eth2keygengnosis.my.ava.do",
+  "http://avalanchego.my.ava.do",
+  "http://my.avalanchego.avado.dnp.dappnode.eth",
+  "http://bee.my.ava.do",
+  "http://divi.my.ava.do",
+  "http://solana.my.ava.do",
+  "http://ryo-client.my.ava.do:81",
+  "http://my.ryo-client.avado.dnp.dappnode.eth:81",
+  "http://my.acloud-client.avado.dnp.dappnode.eth:81",
+  "http://my.polkadotcustom.avado.dnp.dappnode.eth:81",
+  "http://avado-tornadocashrelayerv2.my.ava.do",
+  "http://my.avado-tornadocashrelayer.public.dappnode.eth:82"
 ];
 
 const refused = [
+  // The IPFS package shows any web page that is on IPFS, under all its names
+  "http://ipfs.my.ava.do:8080",
+  "http://ipfs.my.ava.do",
+  "http://ipfs.my.ava.do:5001",
+  "http://ipfs.dappnode:8080",
+  "http://ipfs.avado:8080",
+  "http://ipfs.avadopackage.com:8080",
+  "http://my.ipfs.dnp.dappnode.eth:8080",
+  "http://172.33.1.5:8080",
+  // avadopackage.com is not registered: anybody could buy it
+  "http://teku.avadopackage.com",
+  "http://my.avadopackage.com",
+  "http://qtum.avadopackage.com",
+  "http://divi.avadopackage.com",
+  "https://anything.avadopackage.com",
+  // Other packages and other ports: they show files, mails and pages of others
+  "https://avalanchego.my.ava.do", // passes wallet.avax.network on
+  "http://bee.my.ava.do:1633", // any web page on Swarm
+  "https://qtum.my.ava.do:8443",
+  "https://paperless.my.ava.do",
+  "https://jellyfin.my.ava.do",
+  "http://mempool.my.ava.do",
+  "http://eth2validator.my.ava.do:81",
+  "http://remoteconnect.my.ava.do",
+  "http://new-package.my.ava.do",
+  "http://teku.my.ava.do:8080",
+  "http://my.ava.do:8080",
+  "http://go.ava.do:8080",
+  "http://172.33.0.15",
+  "http://172.33.1.20",
+  // other sites
   "https://attacker.example",
   "http://attacker.example",
   "http://attacker.example:8080",
@@ -51,6 +101,8 @@ const refused = [
   // names that only look like ours
   "http://my.ava.do.attacker.example",
   "http://teku.my.ava.do.attacker.example",
+  "http://attacker-teku.my.ava.do",
+  "http://attacker.teku.my.ava.do",
   "http://notmy.ava.do",
   "http://my-ava.do",
   "http://myxava.do",
@@ -58,22 +110,12 @@ const refused = [
   "https://www.ava.do",
   "http://my.avado.attacker.example",
   "http://evilavado",
-  "http://evildappnode",
-  "http://evilavadopackage.com",
-  "http://avadopackage.com.attacker.example",
-  "http://my.attacker.eth",
   "http://attacker.dappnode.eth",
   "http://my.admin.dnp.dappnode.eth.attacker.example",
-  "http://172.33.attacker.example",
-  "http://172.33.1.attacker.example",
   "http://172.33.1.9.attacker.example",
-  "http://172.33.4.1",
-  "http://172.33.200.1",
-  "http://172.133.1.9",
   "http://172a33.1.9",
   "http://1172.33.1.9",
-  "http://go.ava.do.attacker.example",
-  "http://go.ava.do:8080"
+  "http://go.ava.do.attacker.example"
 ];
 
 // "session" when the router welcomes the client, else why not

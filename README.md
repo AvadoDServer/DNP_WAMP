@@ -10,15 +10,15 @@ Dappnode package responsible for providing a WAMP communication using [crossbar.
 
 ## Who may connect
 
-Everything on the box talks over this bus, and a session can do anything: there is no login yet. Since 0.2.3 a browser only gets a session from these pages (`allowed_origins` in `build/node/.crossbar/config.json`):
+Everything on the box talks over this bus, and a session can do anything: there is no login yet. Since 0.2.3 a browser only gets a session from the addresses in `allowed_origins` (`build/node/.crossbar/config.json`):
 
-- the Admin and the package pages: `my.ava.do` and `*.my.ava.do`, and the older names `*.avado`, `*.dappnode`, `*.avadopackage.com` and `my.<package>.dappnode.eth`
-- the same pages opened by their address, `172.33.0.x` to `172.33.3.x`
-- the setup page for a new AVADO, `go.ava.do`
+- the Admin, under each of its names
+- the setup page for a new AVADO, `http://go.ava.do`
+- the package pages that open a session themselves
 
 Programs send no Origin header and connect as before.
 
-In `allowed_origins`, `*` stands for any text, and the router always compares an address with its port, so an entry without a port never matches. Keep the numbers of an IP address strict: `172.33.*` would also let in `172.33.example.com`.
+A new package page that needs the bus should ask its own backend, which has no Origin. If it must connect from the browser, add its exact address with the port. Don't use `*`: `*.my.ava.do` also allows `ipfs.my.ava.do:8080`, which shows any web page that is on IPFS. Don't add `avadopackage.com`: AVADO does not own that domain.
 
 ## Tests
 

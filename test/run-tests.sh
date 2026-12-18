@@ -70,6 +70,10 @@ finish() {
 grep -q '"ipv4_address": "172.33.1.8"' dappnode_package.json && grep -q 'ipv4_address: 172.33.1.8' docker-compose.yml \
     || { echo "the package must keep the address 172.33.1.8"; exit 1; }
 
+# With a * the IPFS gateway (ipfs.my.ava.do:8080) or a name anybody can buy gets in
+grep -A100 '"allowed_origins"' build/node/.crossbar/config.json | sed '/\]/q' | grep -n '[*+([]' | grep -v allowed_origins \
+    && { echo "allowed_origins must be exact addresses"; exit 1; }
+
 docker network create "$NET" >/dev/null
 docker run -d --platform linux/amd64 --name "$ROUTER" --network "$NET" --network-alias router "$IMAGE" >/dev/null
 wait_router
