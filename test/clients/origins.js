@@ -41,7 +41,6 @@ const allowed = [
   "http://lighthouse-prater.my.ava.do",
   "http://rocketpool.my.ava.do",
   "http://qtum.my.ava.do",
-  "http://ethdo.my.ava.do",
   "http://eth2keygen.my.ava.do",
   "http://my.eth2keygen.avado.dnp.dappnode.eth",
   "http://eth2keygengnosis.my.ava.do",
@@ -53,7 +52,6 @@ const allowed = [
   "http://ryo-client.my.ava.do:81",
   "http://my.ryo-client.avado.dnp.dappnode.eth:81",
   "http://my.acloud-client.avado.dnp.dappnode.eth:81",
-  "http://my.polkadotcustom.avado.dnp.dappnode.eth:81",
   "http://avado-tornadocashrelayerv2.my.ava.do",
   "http://my.avado-tornadocashrelayer.public.dappnode.eth:82"
 ];
@@ -83,6 +81,11 @@ const refused = [
   "http://mempool.my.ava.do",
   "http://eth2validator.my.ava.do:81",
   "http://remoteconnect.my.ava.do",
+  "http://ethdo.my.ava.do", // these pages ask their own backend
+  "http://obol.my.ava.do",
+  "http://stader.my.ava.do",
+  "http://aquapatina-node.my.ava.do",
+  "http://my.polkadotcustom.avado.dnp.dappnode.eth:81",
   "http://new-package.my.ava.do",
   "http://teku.my.ava.do:8080",
   "http://my.ava.do:8080",

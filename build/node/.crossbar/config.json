@@ -126,7 +126,6 @@
                                     "http://lighthouse-prater.my.ava.do:80",
                                     "http://rocketpool.my.ava.do:80",
                                     "http://qtum.my.ava.do:80",
-                                    "http://ethdo.my.ava.do:80",
                                     "http://eth2keygen.my.ava.do:80",
                                     "http://my.eth2keygen.avado.dnp.dappnode.eth:80",
                                     "http://eth2keygengnosis.my.ava.do:80",
@@ -138,7 +137,6 @@
                                     "http://ryo-client.my.ava.do:81",
                                     "http://my.ryo-client.avado.dnp.dappnode.eth:81",
                                     "http://my.acloud-client.avado.dnp.dappnode.eth:81",
-                                    "http://my.polkadotcustom.avado.dnp.dappnode.eth:81",
                                     "http://avado-tornadocashrelayerv2.my.ava.do:80",
                                     "http://my.avado-tornadocashrelayer.public.dappnode.eth:82"
                                 ]
