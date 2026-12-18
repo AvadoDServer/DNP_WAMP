@@ -3,7 +3,7 @@
   "version": "0.2.3",
   "title": "WAMP server",
   "description": "Package responsible for providing WAMP communication, based on crossbar.io",
-  "avatar": "/ipfs/Qma99egVdY8uHfiH7A9mSbBMHhVQijmrM8oH67KVCxxDke",
+  "avatar": "/ipfs/QmeYdYxnwaBTnmx8UvM4wVB15ENmhSf2PZrNRkpDUGoXsJ",
   "type": "dncore",
   "autoupdate": true,
   "image": {

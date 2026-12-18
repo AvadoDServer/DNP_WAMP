@@ -6,5 +6,12 @@
       "dappnode": "Tue, 21 Apr 2020 16:06:44 GMT"
     },
     "link": "http://my.dappnode/#/sdk/publish/r=wamp.dnp.dappnode.eth&v=0.2.2&h=%2Fipfs%2FQmenHb563TUwivDqqCyTqpsTSoCihqT6AhedU1f9GadYYk"
+  },
+  "0.2.3": {
+    "hash": "/ipfs/Qmbjy2BaKsZvfLwteTZaBRh8RLB5ojexDashFSrQsTsiG4",
+    "type": "manifest",
+    "uploadedTo": {
+      "https://ipfs-upload.ava.do:443": "Fri, 18 Dec 2026 18:55:04 GMT"
+    }
   }
 }
