@@ -1,116 +1,35 @@
-# FROM crossbario/crossbar
-# # FROM python:3-alpine
+# The router runtime (Python 3.8, crossbar 20.8.1) is taken, file by file, from
+# the 0.2.2 image every AVADO runs. It was built in 2020 from unpinned sources
+# and can't be built again the same way: a rebuild gives another router. This
+# version only changes who may connect (node/.crossbar/config.json), so
+# everything else stays as it is on the boxes.
+# The image file is checked by its SHA-256 (the one in AVADO_Installer
+# os2/core.lock); its address on IPFS is its hash, so any gateway will do.
+FROM --platform=linux/amd64 alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+ENV IMAGE_CID=QmVEZQLJwqVt8jFpWSEuS8ND6FgppnSaPdbRRPy9whZM9Z \
+    IMAGE_SHA256=a9715b6522840f5da1fa321c6de35f6d7da8f728f873de8b592b486b1bc1cfec
+COPY unpack-image.sh /
+RUN for gateway in http://193.77.62.65:8080 https://ipfs.io https://dweb.link; do \
+        wget -T 60 -O /image.tar.xz "$gateway/ipfs/$IMAGE_CID" \
+            && echo "$IMAGE_SHA256  /image.tar.xz" | sha256sum -c && break; \
+        rm -f /image.tar.xz; \
+    done \
+    && test -f /image.tar.xz \
+    && sh /unpack-image.sh /image.tar.xz /rootfs
 
-# # # Metadata
-# # ARG CROSSBAR_VERSION
-# # ARG BUILD_DATE
-# # ARG CROSSBAR_VCS_REF
+FROM --platform=linux/amd64 scratch
+COPY --from=runtime /rootfs/ /
 
-# # # Metadata labeling
-# # LABEL org.label-schema.build-date=$BUILD_DATE \
-# #       org.label-schema.name="Crossbar.io Starter Template" \
-# #       org.label-schema.description="Quickstart template for application development with Crossbar.io" \
-# #       org.label-schema.url="http://crossbar.io" \
-# #       org.label-schema.vcs-ref=$CROSSBAR_VCS_REF \
-# #       org.label-schema.vcs-url="https://github.com/crossbario/crossbar" \
-# #       org.label-schema.vendor="The Crossbar.io Project" \
-# #       org.label-schema.version=$CROSSBAR_VERSION \
-# #       org.label-schema.schema-version="1.0"
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin \
+    LANG=C.UTF-8 \
+    HOME=/node \
+    PYTHONUNBUFFERED=1
 
-# # # Application home
-# # ENV HOME /node
-# # ENV DEBIAN_FRONTEND noninteractive
-# # ENV PYTHONUNBUFFERED 1
-
-# # # install dependencies and Crossbar.io
-# # RUN apk --update upgrade \
-# #     && apk add libffi libressl \
-# #     && apk add --virtual .build-deps \
-# #                build-base \
-# #                snappy-dev \
-# #                libffi-dev \
-# #                libressl-dev \
-# #                linux-headers \
-# #                snappy-dev \
-# #     && pip install --no-cache-dir -U pip \
-# #     && pip install --no-cache-dir crossbar \
-# #     && apk del .build-deps
-
-# # # test if everything installed properly
-# # RUN crossbar version
-
-# # add our user and group
-# #RUN addgroup -S -g 242 crossbar \
-# #    && adduser -S -u 242 -D -h /node -G crossbar -g "Crossbar.io Service" crossbar
-
-# # initialize a Crossbar.io node
-# #USER crossbar
-# COPY ./node/ /node/
-# RUN chown -R crossbar /node
-
-# # # set the Crossbar.io node directory as working directory
-# # WORKDIR /node
-
-# # # run under this user, and expose default port
-# # USER crossbar
-# # EXPOSE 8080 8000
-
-# # # entrypoint for the Docker image is the Crossbar.io executable
-# # ENTRYPOINT ["crossbar", "start", "--cbdir", "/node/.crossbar"]
-
-FROM python:3-alpine
-
-# Metadata
-ARG CROSSBAR_VERSION
-ARG BUILD_DATE
-ARG CROSSBAR_VCS_REF
-
-# Metadata labeling
-LABEL org.label-schema.build-date=$BUILD_DATE \
-      org.label-schema.name="Crossbar.io Starter Template" \
-      org.label-schema.description="Quickstart template for application development with Crossbar.io" \
-      org.label-schema.url="http://crossbar.io" \
-      org.label-schema.vcs-ref=$CROSSBAR_VCS_REF \
-      org.label-schema.vcs-url="https://github.com/crossbario/crossbar" \
-      org.label-schema.vendor="The Crossbar.io Project" \
-      org.label-schema.version=$CROSSBAR_VERSION \
-      org.label-schema.schema-version="1.0"
-
-# Application home
-ENV HOME /node
-ENV DEBIAN_FRONTEND noninteractive
-ENV PYTHONUNBUFFERED 1
-
-# install dependencies and Crossbar.io
-RUN apk --update upgrade \
-    && apk add libffi libressl \
-    && apk add --virtual .build-deps \
-               build-base \
-               libffi-dev \
-               libressl-dev \
-               linux-headers \
-               snappy-dev \
-    && pip install --no-cache-dir -U pip \
-    && pip install --no-cache-dir crossbar \
-    && apk del .build-deps
-
-# test if everything installed properly
-RUN crossbar version
-
-# add our user and group
-RUN addgroup -S -g 242 crossbar \
-    && adduser -S -u 242 -D -h /node -G crossbar -g "Crossbar.io Service" crossbar
-
-# initialize a Crossbar.io node
-COPY ./node/ /node/
-RUN chown -R crossbar:crossbar /node
-
-# set the Crossbar.io node directory as working directory
+# The Crossbar.io node: its configuration and the authenticator
+COPY --chown=crossbar:crossbar node/ /node/
 WORKDIR /node
 
-# run under this user, and expose default port
 USER crossbar
 EXPOSE 8080 8000
 
-# entrypoint for the Docker image is the Crossbar.io executable
 ENTRYPOINT ["crossbar", "start", "--cbdir", "/node/.crossbar"]

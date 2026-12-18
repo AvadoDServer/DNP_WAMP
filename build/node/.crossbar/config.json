@@ -92,6 +92,27 @@
                                     "type": "dynamic",
                                     "authenticator": "authenticate.wamp.dnp.dappnode.eth"
                                 }
+                            },
+                            "options": {
+                                "allow_null_origin": false,
+                                "allowed_origins": [
+                                    "http://my.ava.do:*",
+                                    "https://my.ava.do:*",
+                                    "http://*.my.ava.do:*",
+                                    "https://*.my.ava.do:*",
+                                    "http://*.avado:*",
+                                    "https://*.avado:*",
+                                    "http://*.dappnode:*",
+                                    "https://*.dappnode:*",
+                                    "http://*.avadopackage.com:*",
+                                    "https://*.avadopackage.com:*",
+                                    "http://my.*.dappnode.eth:*",
+                                    "https://my.*.dappnode.eth:*",
+                                    "http://172.33.[0-3].[0-9]+:*",
+                                    "https://172.33.[0-3].[0-9]+:*",
+                                    "http://go.ava.do:80",
+                                    "https://go.ava.do:443"
+                                ]
                             }
                         }
                     }

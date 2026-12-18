@@ -1,0 +1,11 @@
+{
+  "name": "wamp-test-clients",
+  "private": true,
+  "description": "WAMP client libraries the AVADO packages use, for test/run-tests.sh",
+  "dependencies": {
+    "autobahn-18": "npm:autobahn@18.10.2",
+    "autobahn-20": "npm:autobahn@20.9.2",
+    "autobahn-22": "npm:autobahn@22.11.1",
+    "ws": "7.5.10"
+  }
+}
