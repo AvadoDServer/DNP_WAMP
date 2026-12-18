@@ -8,6 +8,22 @@
 
 Dappnode package responsible for providing a WAMP communication using [crossbar.io](https://crossbar.io/)
 
+## Who may connect
+
+Everything on the box talks over this bus, and a session can do anything: there is no login yet. Since 0.2.3 a browser only gets a session from the addresses in `allowed_origins` (`build/node/.crossbar/config.json`):
+
+- the Admin, under each of its names
+- the setup page for a new AVADO, `http://go.ava.do`
+- the package pages that open a session themselves
+
+Programs send no Origin header and connect as before.
+
+A new package page that needs the bus should ask its own backend, which has no Origin. If it must connect from the browser, add its exact address with the port. Don't use `*`: `*.my.ava.do` also allows `ipfs.my.ava.do:8080`, which shows any web page that is on IPFS. Don't add `avadopackage.com`: AVADO does not own that domain.
+
+## Tests
+
+`test/run-tests.sh` builds the image and tests it with allowed and refused pages, every kind of client the packages use, and a router restart. `test/run-tests.sh <image>` tests an existing image.
+
 ## Getting Started
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.

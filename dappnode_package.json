@@ -1,17 +1,16 @@
 {
   "name": "wamp.dnp.dappnode.eth",
-  "version": "0.2.2",
-  "description": "Package responsible for providing WAMP communication, based on crossbar.io",
-  "image": {
-    "path": "wamp.dnp.dappnode.eth_0.2.2.tar.xz",
-    "hash": "/ipfs/QmQc7Sb37dKpDzitTaHW2SKesxUDgT2SpdkXtYaW5JGz8b",
-    "size": 86532064
-  },
-  "avatar": "/ipfs/QmeYdYxnwaBTnmx8UvM4wVB15ENmhSf2PZrNRkpDUGoXsJ",
-  "type": "dncore",
-  "author": "DAppNode Association <admin@dappnode.io> (https://github.com/dappnode)",
-  "license": "GPL-3.0",
+  "version": "0.2.3",
   "title": "WAMP server",
-  "autoupdate": "true",
-  "builddate": "2021-11-04T23:04:21.572Z"
+  "description": "Package responsible for providing WAMP communication, based on crossbar.io",
+  "avatar": "/ipfs/Qma99egVdY8uHfiH7A9mSbBMHhVQijmrM8oH67KVCxxDke",
+  "type": "dncore",
+  "autoupdate": true,
+  "image": {
+    "restart": "always",
+    "subnet": "172.33.0.0/16",
+    "ipv4_address": "172.33.1.8"
+  },
+  "author": "DAppNode Association <admin@dappnode.io> (https://github.com/dappnode)",
+  "license": "GPL-3.0"
 }
